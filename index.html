@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Welcome to MindScape</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Background Animation Canvas -->
+  <canvas id="c"></canvas>
+  
+  <!-- Upper Half Futuristic Header -->
+  <div class="text-container">
+    <div class="fire-text welcome-line">Welcome to</div>
+    <h1 class="fire-text title-line">MindScape</h1>
+    <div class="fire-text tagline-line">Where hope begins...</div>
+  </div>
+
+  <!-- Lower Half Symmetrical Triple Share Menu -->
+  <div class="menu">
+    <div class="toggle">
+      <ion-icon name="share-social"></ion-icon>
+    </div>
+    <!-- Item 0: Facebook (Angles to the Left) -->
+    <li style="--i: 0; --clr: #1877f2">
+      <a href="https://www.facebook.com/share/1H6tD11cY7/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    </li>
+    <!-- Item 1: Telegram (Pops Straight Up) -->
+    <li style="--i: 1; --clr: #24a1de">
+      <a href="https://t.me/+OGsM3UOD1q0wMjZl" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+    </li>
+    <!-- Item 2: Instagram (Angles to the Right) -->
+    <li style="--i: 2; --clr: #e1306c">
+      <a href="https://www.instagram.com/mindscape_academic_point?igsh=bWQzbG5hZm04bGhi" target="_blank"><i class="fab fa-instagram"></i></a>
+    </li>
+  </div>
+
+  <!-- Audio Element (Replace 'your-music-file.mp3' with your actual music filename) -->
+  <audio id="bg-music" src="Hill.mp3" loop></audio>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

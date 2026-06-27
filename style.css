@@ -1,0 +1,162 @@
+/* --- RESET & LAYOUT --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: black;
+  font-family: 'Orbitron', 'Segoe UI', Roboto, Helvetica, sans-serif;
+  height: 100vh;
+  width: 100vw;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+}
+
+/* --- FUTURISTIC TEXT (BLUE & WHITE NEON GLOW) --- */
+.text-container {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+  animation: cyber-flicker 2s infinite alternate;
+  width: 90%;
+  max-width: 800px;
+}
+
+.fire-text {
+  color: #fff;
+  margin: 0;
+  line-height: 1.3;
+  text-shadow: 
+    0 0 5px rgba(255, 255, 255, 0.95),
+    0 0 10px #00d2ff, 
+    0 0 20px #0066ff, 
+    0 0 40px #0033cc;
+}
+
+.welcome-line {
+  font-size: clamp(0.9rem, 3vw, 1.5rem);
+  font-weight: 300;
+  opacity: 0.85;
+  letter-spacing: 8px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.title-line {
+  font-size: clamp(2.2rem, 8vw, 5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.tagline-line {
+  font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 4px;
+  opacity: 0.9;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* --- SYMMETRICAL REVELATION MENU --- */
+.menu {
+  position: absolute;
+  bottom: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px; 
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.menu .toggle {
+  position: relative;
+  height: 60px;
+  width: 60px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: 0.5s;
+  z-index: 5;
+}
+
+.menu.active .toggle {
+  transform: rotate(315deg);
+}
+
+.menu li {
+  position: absolute;
+  list-style: none;
+  transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: rotate(0deg) translateX(0px); 
+  scale: 0;
+  opacity: 0;
+  z-index: 4;
+}
+
+.menu.active li {
+  scale: 1;
+  opacity: 1;
+  transform: rotate(calc(210deg + (60deg * var(--i)))) translateX(100px);
+}
+
+.menu li a {
+  display: flex;
+  width: 60px;
+  height: 60px;
+  background-color: #fff;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  color: var(--clr);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+  transition: 0.3s;
+  text-decoration: none;
+  transform: rotate(calc(-210deg - (60deg * var(--i))));
+}
+
+.menu.active li:hover a {
+  font-size: 2.2rem;
+  background-color: var(--clr);
+  color: #fff;
+  box-shadow:
+    0 0 15px var(--clr),
+    0 0 0 4px #fff;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes cyber-flicker {
+  0% { 
+    transform: translate(-50%, 0) scale(1); 
+    opacity: 0.95; 
+    filter: drop-shadow(0 0 2px rgba(0, 210, 255, 0.5)); 
+  }
+  100% { 
+    transform: translate(-50%, 0) scale(1.01); 
+    opacity: 1; 
+    filter: drop-shadow(0 0 8px rgba(0, 102, 255, 0.8)); 
+  }
+}
